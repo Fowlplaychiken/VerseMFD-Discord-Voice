@@ -1,0 +1,26 @@
+{
+  "id": "voice-comms",
+  "name": "Voice Comms",
+  "version": "0.1.0",
+  "author": "Fowlplaychiken",
+  "contact": "unexpectedinquisition@gmail.com",
+  "license": "MIT",
+  "description": "See Discord app audio on a VerseMFD panel and optionally lower SC Radio. Speaker names and mute controls need approved Discord access. Uses a companion on this PC. No game inputs.",
+  "website": "https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice",
+  "api": 1,
+  "icon": "icon.svg",
+  "run": { "script": "main.js" },
+  "permissions": { "link": true, "publish": true },
+  "values": [
+    { "path": "status", "type": "text", "label": "Voice source" },
+    { "path": "activity", "type": "text", "label": "Current activity" },
+    { "path": "call.controls", "type": "text", "label": "Voice control status" },
+    { "path": "audio.level", "type": "number", "unit": "%", "label": "Discord app audio peak" },
+    { "path": "mic.toggle", "type": "bool", "label": "Discord microphone muted" },
+    { "path": "headset.toggle", "type": "bool", "label": "Discord headset deafened" },
+    { "path": "focus.label", "type": "text", "label": "Radio focus" },
+    { "path": "focus.off", "type": "bool", "label": "Radio focus off" },
+    { "path": "focus.lower", "type": "bool", "label": "Radio focus lower" },
+    { "path": "focus.silence", "type": "bool", "label": "Radio focus silence" }
+  ]
+}

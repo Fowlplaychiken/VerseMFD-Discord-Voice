@@ -1,0 +1,98 @@
+{
+  "format": 3,
+  "id": "voice-comms-panel",
+  "name": "Voice Comms",
+  "title": "VOICE COMMS",
+  "author": "Fowlplaychiken",
+  "license": "MIT",
+  "size": [5, 5],
+  "needs": "",
+  "icon": "vc-headset",
+  "note": "{plugins.voice-comms.status}",
+  "widgets": [
+    {
+      "type": "text",
+      "rect": [0.02, 0.02, 0.96, 0.21],
+      "text": "{plugins.voice-comms.activity}",
+      "align": "center",
+      "wrap": true,
+      "frame": false
+    },
+    {
+      "type": "bar",
+      "rect": [0.1, 0.25, 0.8, 0.045],
+      "bind": "plugins.voice-comms.audio.level",
+      "min": 0,
+      "max": 100,
+      "segments": 12,
+      "unavailable": "hide"
+    },
+    {
+      "type": "text",
+      "rect": [0.02, 0.33, 0.96, 0.095],
+      "text": "{plugins.voice-comms.call.controls}",
+      "align": "center",
+      "frame": false
+    },
+    {
+      "type": "button",
+      "rect": [0, 0.44, 0.48, 0.22],
+      "label": "MIC MUTE",
+      "icon": "vc-mic",
+      "icon_always": true,
+      "bind": "plugins.voice-comms.mic.toggle",
+      "unavailable": "hide",
+      "tap": [{ "plugin": "voice-comms", "command": "mic_toggle" }],
+      "on": ["true", "pressed"]
+    },
+    {
+      "type": "button",
+      "rect": [0.52, 0.44, 0.48, 0.22],
+      "label": "DEAFEN",
+      "icon": "vc-headset",
+      "icon_always": true,
+      "bind": "plugins.voice-comms.headset.toggle",
+      "unavailable": "hide",
+      "tap": [{ "plugin": "voice-comms", "command": "headset_toggle" }],
+      "on": ["true", "pressed"]
+    },
+    {
+      "type": "text",
+      "rect": [0.02, 0.68, 0.96, 0.08],
+      "text": "{plugins.voice-comms.focus.label}",
+      "align": "center",
+      "frame": false
+    },
+    {
+      "type": "button",
+      "rect": [0, 0.78, 0.31, 0.22],
+      "label": "OFF",
+      "bind": "plugins.voice-comms.focus.off",
+      "unavailable": "hide",
+      "tap": [{ "plugin": "voice-comms", "command": "focus_off" }],
+      "on": ["true", "pressed"]
+    },
+    {
+      "type": "button",
+      "rect": [0.345, 0.78, 0.31, 0.22],
+      "label": "LOWER",
+      "bind": "plugins.voice-comms.focus.lower",
+      "unavailable": "hide",
+      "tap": [{ "plugin": "voice-comms", "command": "focus_lower" }],
+      "on": ["true", "pressed"]
+    },
+    {
+      "type": "button",
+      "rect": [0.69, 0.78, 0.31, 0.22],
+      "label": "SILENCE",
+      "bind": "plugins.voice-comms.focus.silence",
+      "unavailable": "hide",
+      "tap": [{ "plugin": "voice-comms", "command": "focus_silence" }],
+      "on": ["true", "pressed"]
+    }
+  ],
+  "icons": {
+    "vc-headset": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14v-2a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-3\"/><rect x=\"3\" y=\"12\" width=\"5\" height=\"7\" rx=\"2\"/><rect x=\"16\" y=\"12\" width=\"5\" height=\"7\" rx=\"2\"/></svg>",
+    "vc-mic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M6 12v1a6 6 0 0 0 12 0v-1m-6 7v3m-3 0h6\"/></svg>"
+  }
+}

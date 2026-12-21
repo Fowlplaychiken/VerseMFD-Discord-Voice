@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 436" width="1184" height="436" role="img" aria-labelledby="name detail">
+<title id="name">Voice Comms panel examples</title>
+<desc id="detail">A Discord activity meter and the optional authorized call view with sample speaker names. Radio focus is set to Lower.</desc>
+<defs>
+  <linearGradient id="app" x2="0" y2="1"><stop stop-color="#122532"/><stop offset="1" stop-color="#09131c"/></linearGradient>
+  <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#183340"/><stop offset="1" stop-color="#11242e"/></linearGradient>
+  <pattern id="g" patternUnits="userSpaceOnUse" width="30" height="30"><path d="M0 30V0H30" fill="none" stroke="#81c7de" stroke-opacity=".07"/></pattern>
+  <g id="headset" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14v-2a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-3"/>
+    <rect x="3" y="12" width="5" height="7" rx="2"/><rect x="16" y="12" width="5" height="7" rx="2"/>
+  </g>
+  <g id="tile">
+    <rect width="550" height="335" rx="14" stroke="#3a5c6b" stroke-width="1.5" fill="url(#glass)"/>
+    <path d="M16 54H534" stroke="#487281" stroke-opacity=".6"/>
+    <use href="#headset" x="17" y="14" color="#70d6ed"/>
+    <text x="53" y="34" font-size="17" font-weight="700" letter-spacing=".9">VOICE COMMS</text>
+    <g text-anchor="middle">
+      <text x="275" y="248" fill="#afc8d2" font-size="17">Radio focus</text>
+      <g stroke-width="1.5" stroke="#406778" fill="#142a36">
+        <rect x="20" y="262" width="162" height="55" rx="8"/>
+        <rect x="194" y="262" width="162" height="55" rx="8" fill="#1a485a" stroke="#6bd3ef"/>
+        <rect x="368" y="262" width="162" height="55" rx="8"/>
+      </g>
+      <g font-size="17" font-weight="700" letter-spacing=".6">
+        <text x="101" y="296">OFF</text><text x="275" y="296" fill="#82def5">LOWER</text><text x="449" y="296">SILENCE</text>
+      </g>
+    </g>
+  </g>
+</defs>
+<rect x="1" y="1" width="1182" height="434" rx="22" fill="url(#app)"/>
+<rect width="1184" height="436" rx="22" fill="url(#g)"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#e5f1f5">
+  <g font-weight="600" font-size="18" fill="#bed1d9">
+    <text x="37" y="42">Desktop audio</text><text x="614" y="42">Call preview · requires Discord approval</text>
+  </g>
+  <g transform="translate(30,62)">
+    <use href="#tile"/>
+    <text x="527" y="34" text-anchor="end" font-size="17" fill="#a9c5d0">Discord app audio</text>
+    <g text-anchor="middle">
+      <text x="275" y="107" font-size="31" font-weight="600">Audio detected</text>
+      <g transform="translate(61,130)" fill="#65cfea">
+        <rect x="0" width="31" height="18" rx="2"/><rect x="36" width="31" height="18" rx="2"/><rect x="72" width="31" height="18" rx="2"/><rect x="108" width="31" height="18" rx="2"/><rect x="144" width="31" height="18" rx="2"/><rect x="180" width="31" height="18" rx="2"/><rect x="216" width="31" height="18" rx="2"/><rect x="252" width="31" height="18" rx="2"/><rect x="288" width="31" height="18" rx="2" fill="#294756"/><rect x="324" width="31" height="18" rx="2" fill="#294756"/><rect x="360" width="31" height="18" rx="2" fill="#294756"/><rect x="396" width="31" height="18" rx="2" fill="#294756"/>
+      </g>
+      <text x="275" y="183" fill="#b2cbd5" font-size="18">Includes notifications</text>
+    </g>
+  </g>
+  <g transform="translate(604,62)">
+    <use href="#tile"/>
+    <text x="527" y="34" text-anchor="end" font-size="17" fill="#a9c5d0">Discord call · Rescue</text>
+    <g text-anchor="middle">
+      <text x="275" y="105" font-size="31" font-weight="600">Echo · Nova</text>
+      <text x="275" y="141" fill="#b2cbd5" font-size="17">Mic unmuted · Deafen off</text>
+      <g stroke-width="1.5" stroke="#406778" fill="#142a36"><rect x="20" y="162" width="249" height="55" rx="8"/><rect x="281" y="162" width="249" height="55" rx="8"/></g>
+      <g transform="translate(74,177)" fill="none" stroke="#9cd3df" stroke-linecap="round" stroke-width="1.9">
+        <rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 12v1a6 6 0 0 0 12 0v-1m-6 7v3m-3 0h6"/>
+      </g>
+      <use href="#headset" x="347" y="177" color="#9cd3df"/>
+      <g font-size="17" font-weight="700" letter-spacing=".6"><text x="158" y="196">MIC MUTE</text><text x="422" y="196">DEAFEN</text></g>
+    </g>
+  </g>
+</g>
+</svg>

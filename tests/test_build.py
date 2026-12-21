@@ -1,0 +1,126 @@
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+import build
+
+
+def archive_bytes(files):
+    data = BytesIO()
+    with ZipFile(data, "w") as archive:
+        for name, content in files.items():
+            archive.writestr(name, content)
+    return data.getvalue()
+
+
+class PortableBuildTests(unittest.TestCase):
+    def setUp(self):
+        temp = self.enterContext(TemporaryDirectory(prefix="Voice Comms "))
+        self.root = Path(temp) / "source"
+        self.runtime = {name: f"original {name}".encode() for name in build.RUNTIME_REQUIRED}
+        self.runtime["python315._pth"] = b"python315.zip\r\n.\r\n#import site\r\n"
+        self.runtime["optional.pyd"] = b"original extension"
+        self.runtime["_ctypes.pyd"] = b"standard library extension"
+        self.wheel_license = b"wheel license fixture"
+        self.inputs = Path(temp) / "vendor inputs"
+        self.inputs.mkdir()
+        self.embed = self.inputs / build.RUNTIME_NAME
+        self.wheel = self.inputs / build.WHEEL_NAME
+        self.output = Path(temp) / "output" / "Companion.zip"
+        self.embed.write_bytes(archive_bytes(self.runtime))
+        self.wheel.write_bytes(archive_bytes({
+            build.WHEEL_LICENSE: self.wheel_license,
+            "websockets/__init__.py": b"VERSION = 'wheel-fixture'\n",
+        }))
+        self.enterContext(patch.object(build, "RUNTIME_SHA256", sha256(self.embed.read_bytes()).hexdigest()))
+        self.enterContext(patch.object(build, "WHEEL_SHA256", sha256(self.wheel.read_bytes()).hexdigest()))
+        for name in (*build.APPLICATION_FILES, *build.DOCUMENTS):
+            dest = self.root / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(f"reviewed file {name}".encode())
+        (self.root / "discord_voice/__init__.py").write_text("", encoding="utf-8")
+        (self.root / "discord_voice/credentials.json").write_text("private", encoding="utf-8")
+        (self.root / "discord_voice/unreviewed.py").write_text("unsupported", encoding="utf-8")
+        (self.root / "discord_voice/__main__.py").write_text(
+            "import json, sys, websockets\n"
+            "def main():\n"
+            "    print(json.dumps([sys.argv[1:], websockets.VERSION]))\n"
+            "    return 0\n", encoding="utf-8",
+        )
+        for name in build.LAUNCHERS:
+            dest = self.root / "packaging" / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(build.ROOT / "packaging" / name, dest)
+
+    def assemble(self, output=None):
+        return build.build_bundle(self.embed, self.wheel, output or self.output, root=self.root)
+
+    def test_bundle_uses_only_allowlisted_source_and_unmodified_supplier_bytes(self):
+        digest = self.assemble()
+        self.assertEqual(sha256(self.output.read_bytes()).hexdigest(), digest)
+        with ZipFile(self.output) as result:
+            payload = "Voice Comms/"
+            expected = [*build.APPLICATION_FILES, *build.DOCUMENTS, *build.LAUNCHERS]
+            expected.extend(f"runtime/{name}" for name in self.runtime)
+            expected.extend((f"vendor/{build.WHEEL_NAME}", "licenses/websockets-LICENSE.txt"))
+            self.assertEqual(set(result.namelist()), {payload + name for name in expected})
+            for name, original in self.runtime.items():
+                self.assertEqual(result.read(payload + f"runtime/{name}"), original)
+            self.assertEqual(result.read(payload + f"vendor/{build.WHEEL_NAME}"), self.wheel.read_bytes())
+            self.assertEqual(result.read(payload + "licenses/websockets-LICENSE.txt"), self.wheel_license)
+            self.assertIn(b"pythonw.exe", result.read(payload + "Start Voice Comms.cmd"))
+            self.assertIn(b"\r\n", result.read(payload + "Start Voice Comms.cmd"))
+            self.assertNotIn(b"--login", result.read(payload + "Start Voice Comms.cmd"))
+            self.assertIn(b"--stop", result.read(payload + "Stop Voice Comms.cmd"))
+
+    def test_build_is_reproducible_and_never_overwrites_an_archive(self):
+        first = self.assemble()
+        repeat = self.output.with_name("repeat.zip")
+        self.assertEqual(self.assemble(repeat), first)
+        self.assertEqual(repeat.read_bytes(), self.output.read_bytes())
+        with self.assertRaises(FileExistsError):
+            self.assemble()
+        self.assertEqual(sha256(self.output.read_bytes()).hexdigest(), first)
+
+    def test_wrong_runtime_hash_prevents_output(self):
+        self.embed.write_bytes(self.embed.read_bytes() + b"changed")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch.*embed-amd64.zip"):
+            self.assemble()
+        self.assertFalse(self.output.parent.exists())
+
+    def test_wrong_wheel_hash_prevents_output(self):
+        self.wheel.write_bytes(self.wheel.read_bytes() + b"changed")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch.*py3-none-any.whl"):
+            self.assemble()
+        self.assertFalse(self.output.parent.exists())
+
+    def test_runtime_layout_rejects_escape_and_case_collision(self):
+        for other in ("../outside.dll", "PYTHON.EXE"):
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                build.runtime_files(archive_bytes({**self.runtime, other: b"new"}))
+
+    def test_portable_bootstrap_imports_under_isolation_and_passes_arguments(self):
+        self.assemble()
+        isolated = self.output.parent / "extracted signal companion"
+        with ZipFile(self.output) as result:
+            result.extractall(isolated)
+        launch = isolated / "Voice Comms" / "launch.py"
+        for args in ([], ["--check"], ["--stop"], ["--voice", "12345", "--login"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, "-I", "-S", "-B", str(launch), *args], check=True,
+                    cwd=self.root, capture_output=True, text=True, timeout=5,
+                )
+                self.assertEqual(json.loads(result.stdout), [args, "wheel-fixture"])
+
+
+if __name__ == "__main__":
+    unittest.main()
