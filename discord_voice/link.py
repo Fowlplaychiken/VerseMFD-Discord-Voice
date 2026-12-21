@@ -35,6 +35,10 @@ class NotReady(Exception):
     """Contains only a fixed message suitable for the installed user."""
 
 
+class Missing(NotReady):
+    """No descriptor or no listener. An application refusal is never missing."""
+
+
 class _Invalid(Exception):
     pass
 
@@ -77,10 +81,10 @@ def read_link(module: str | None = None) -> Link:
         for name in _IDS:
             try:
                 available.append(read_link(name))
-            except NotReady:
+            except Missing:
                 continue
         if not available:
-            raise NotReady("Open VerseMFD and allow Voice Comms under Add-ons, then Modules.")
+            raise Missing("Open VerseMFD and allow Voice Comms under Add-ons, then Modules.")
         if len(available) != 1:
             raise NotReady("Keep just one Voice Comms module running in VerseMFD, then try again.")
         return available[0]
@@ -98,7 +102,7 @@ def read_link(module: str | None = None) -> Link:
         with path.open("rb") as f:
             desc = _object(f.read(_MAX + 1).decode("utf-8-sig"))
     except FileNotFoundError:
-        raise NotReady("Open VerseMFD and allow Voice Comms under Add-ons, then Modules.") from None
+        raise Missing("Open VerseMFD and allow Voice Comms under Add-ons, then Modules.") from None
     _check(desc.get("app") == "VerseMFD" and desc.get("module") == module)
     port, token = desc.get("port"), desc.get("token")
     _check(type(port) is int and 29610 <= port <= 29629)
@@ -164,7 +168,10 @@ async def open_link(module: str | None = None):
             link = await asyncio.to_thread(read_link, module)
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sock.setblocking(False)
-            await asyncio.get_running_loop().sock_connect(sock, ("127.0.0.1", link.port))
+            try:
+                await asyncio.get_running_loop().sock_connect(sock, ("127.0.0.1", link.port))
+            except ConnectionRefusedError:
+                raise Missing("Open VerseMFD, then start Voice Comms.") from None
             await asyncio.to_thread(verify_peer, link.port, sock.getsockname()[1])
             async with connect(
                 f"ws://127.0.0.1:{link.port}/", sock=sock, proxy=None, compression=None,

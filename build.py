@@ -37,7 +37,7 @@ DOCUMENTS = (
     "docs/voice-comms.svg",
     "module/voice-comms/LICENSE",
 )
-LAUNCHERS = ("launch.py", "Start Voice Comms.cmd", "Stop Voice Comms.cmd")
+LAUNCHERS = ("launch.py", "Start Voice Comms.cmd", "Start VerseMFD and Voice Comms.cmd", "Stop Voice Comms.cmd")
 RUNTIME_REQUIRED = {
     "python.exe", "pythonw.exe", "python315.dll", "python315.zip",
     "python315._pth", "LICENSE.txt", "python.cat",
