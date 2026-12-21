@@ -10,10 +10,10 @@ See Discord audio activity on a tablet or second display. Keep your game in focu
 
 1. In [VerseMFD](https://mfd.verseguide.com/), open **Add-ons → Add from a file** and select the `.vmfd` file. Use only one copy of the add-on. Review **Voice Comms** and allow the local companion connection and panel updates.
 2. Add the **Voice Comms** panel to any MFD page. A roughly square tile works well beside crew or radio controls.
-3. Extract **Voice-Comms-Windows-x64.zip** on the same PC. Open **Start Voice Comms.cmd** while VerseMFD is running. Keep the extracted files together.
+3. Extract **Voice-Comms-Windows-x64.zip** on the same PC. Open **Start VerseMFD and Voice Comms.cmd** to launch both together. Keep the extracted files in one folder.
 4. Play sound through the Windows [Discord desktop app](https://discord.com/download). The meter reacts to app sound, including notifications. **Waiting for Discord audio** is normal before Windows opens a playback session.
 
-Use **Stop Voice Comms.cmd** or quit VerseMFD to close the companion. Start it again after reopening VerseMFD. You don’t need Wingman, a game, a microphone, a bot or a Discord login for the meter.
+Already have VerseMFD open? **Start Voice Comms.cmd** connects to it directly. Choose **Stop Voice Comms.cmd** to leave VerseMFD running, or quit VerseMFD to close both. The meter works without Wingman, a game, a microphone or a Discord login.
 
 ## Make room for voices
 

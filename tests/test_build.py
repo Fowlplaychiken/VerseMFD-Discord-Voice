@@ -80,6 +80,10 @@ class PortableBuildTests(unittest.TestCase):
             self.assertIn(b"\r\n", result.read(payload + "Start Voice Comms.cmd"))
             self.assertNotIn(b"--login", result.read(payload + "Start Voice Comms.cmd"))
             self.assertIn(b"--stop", result.read(payload + "Stop Voice Comms.cmd"))
+            combo = result.read(payload + "Start VerseMFD and Voice Comms.cmd")
+            self.assertIn(b"--with-versemfd\r\n", combo)
+            self.assertNotIn(b"--login", combo)
+            self.assertNotIn(b"--with-versemfd", result.read(payload + "Start Voice Comms.cmd"))
 
     def test_build_is_reproducible_and_never_overwrites_an_archive(self):
         first = self.assemble()
