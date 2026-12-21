@@ -1,5 +1,19 @@
 # Discord desktop access
 
+## Names on your game screen
+
+On Windows, you can use Discord’s built-in display alongside the Voice Comms tablet. This works in games that support [Discord’s Game Overlay](https://support.discord.com/hc/en-us/articles/217659737-Game-Overlay-101). It needs no developer account.
+
+1. In Discord, open **User Settings → Game Overlay**. Enable the overlay for the game you want to use.
+2. In the voice widget, choose **Only While Speaking** for users and names. Pick small avatars and check the preview. Leave message overlays off if you only want voice activity.
+3. Join a call. Check that a speaker’s name appears on the game screen. If the overlay interferes with the game, turn it off for that game. The tablet still works.
+
+The tablet meter responds to Discord playback, including notifications. A meter pulse without a name can be normal. **Lower** changes SC Radio, so the game and call stay at their original levels.
+
+For a broadcast, Discord also offers a [Streamkit voice widget for OBS](https://support.discord.com/hc/en-us/articles/223415707-Using-Discord-s-OBS-Streamkit-Overlay). Preview what your audience can see before going live. Neither display gives Voice Comms access to your call.
+
+## Names and controls on your tablet
+
 The Windows adapter reads the selected call from the local Discord desktop app. It can show who is speaking when Discord identifies them and supports self-mute and self-deafen when Discord grants both voice permissions. Run it on the same trusted Windows session as Discord Desktop. The tablet receives the small status snapshot from the desktop companion.
 
 Before sending anything to the pipe, the adapter checks which process owns it. It requires the current Windows user and session, an executable in that user's installed Discord, Discord PTB, or Discord Canary package, and a trusted Windows signature from Discord Inc. It holds the process handle and checks the owner again throughout sign-in and ordinary use. Windows validates the opened executable with its local certificate cache. An unfamiliar install path, a missing certificate chain or revocation information, or any failed check makes the connection unavailable. This checks the process's executable and Windows trust state. It assumes a trusted Windows session and does not inspect code loaded inside Discord. [Windows pipe owner](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid) · [Windows signature policy](https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_data)
