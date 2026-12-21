@@ -4,12 +4,12 @@ See Discord audio activity on a tablet or second display. Keep your game in focu
 
 ![Example panel with Discord audio and a separate preview of the optional call view](docs/voice-comms.svg)
 
-**[Download both files](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases)** · [Get VerseMFD](https://mfd.verseguide.com/) · [How audio detection works](docs/audio-activity.md)
+**[Get the panel](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p)** · **[Download the Windows companion](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases/latest/download/Voice-Comms-Windows-x64.zip)** · [How it works](docs/audio-activity.md)
 
 ## Set up on Windows
 
-1. In [VerseMFD](https://mfd.verseguide.com/), open **Add-ons → Add from a file** and select the `.vmfd` file. Use only one copy of the add-on. Review **Voice Comms** and allow the local companion connection and panel updates.
-2. Add the **Voice Comms** panel to any MFD page. A roughly square tile works well beside crew or radio controls.
+1. Add [Voice Comms](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) to [VerseMFD](https://mfd.verseguide.com/). Review and allow the local companion connection and panel updates. Already using the [GitHub panel](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases)? Keep that copy.
+2. Add the **Voice Comms** panel to a page. Use a square tile beside your crew controls or start with a [Crew Deck layout](https://github.com/Fowlplaychiken/SC-VerseMFD-Wingman-Module/blob/NewRepo/layout/crew-deck.md).
 3. Extract **Voice-Comms-Windows-x64.zip** on the same PC. Open **Start VerseMFD and Voice Comms.cmd** to launch both together. Keep the extracted files in one folder.
 4. Play sound through the Windows [Discord desktop app](https://discord.com/download). The meter reacts to app sound, including notifications. **Waiting for Discord audio** is normal before Windows opens a playback session.
 
