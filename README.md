@@ -19,9 +19,11 @@ Already have VerseMFD open? **Start Voice Comms.cmd** connects to it directly. C
 
 In [SC Radio](https://github.com/Fowlplaychiken/SC-Radio-Wingman/blob/NewRepo/docs/usage.md#use-a-tablet), turn on **Let the Discord voice panel lower music**. On the tablet choose **Lower** for a quarter of your radio level, **Silence** for zero or **Off** to leave it alone. The selection starts at **Off** each session. Your music fades back to your latest setting when activity stops. The game and Windows volume stay unchanged.
 
-## Optional call view
+## Who’s speaking?
 
-Speaker names, self-mute and deafen require an [approved Discord application and consent](docs/discord-access.md). The download starts in audio mode. Call view is read-only unless you explicitly opt in to controls. It cannot identify people from sound. Discord restricts access to its [voice permissions](https://docs.discord.com/developers/topics/oauth2#oauth2-scopes). Treat call controls as a preview until verified with an approved app.
+For names on your game screen, use [Discord’s own overlay](docs/discord-access.md#names-on-your-game-screen) with **Only While Speaking**. Keep Voice Comms on the tablet for the meter and radio controls. The overlay doesn’t share names with the tablet.
+
+Speaker names on the tablet, self-mute and deafen require an [approved Discord application and consent](docs/discord-access.md). The download starts in audio mode. Call view is read-only unless you explicitly opt in to controls. It cannot identify people from sound. Discord restricts access to its [voice permissions](https://docs.discord.com/developers/topics/oauth2#oauth2-scopes). Treat call controls as a preview until verified with an approved app.
 
 The companion reads audio levels without recording sound. An authorized call view can show names to **anyone who can see your MFD**. Use trusted displays. Only a temporary volume signal reaches SC Radio. No game inputs are sent.
 
