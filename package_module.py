@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from discord_voice import MARKETPLACE_ID, MODULE_ID, __version__
+from discord_voice import MARKETPLACE_ID, MODULE_ID, MODULE_VERSION
 
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +33,7 @@ def package(out: Path, *, author: str | None = None, published_id: str = MODULE)
         files[f"modules/{MODULE}/{name}"] = item.read_bytes()
 
     meta = json.loads(files[f"modules/{MODULE}/module.json"])
-    if (meta["id"] != MODULE or meta["version"] != __version__ or meta["license"] != "MIT"
+    if (meta["id"] != MODULE or meta["version"] != MODULE_VERSION or meta["license"] != "MIT"
             or meta["permissions"] != {"link": True, "publish": True}):
         raise ValueError("Review version, license and permissions before building")
     panel = json.loads(files[f"modules/{MODULE}/panels/{PANEL}/panel.json"])
@@ -71,7 +71,7 @@ def package(out: Path, *, author: str | None = None, published_id: str = MODULE)
     manifest.update(format=1, kind="module", app="1.0.12")
     files["vmfd.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
     out.mkdir(parents=True, exist_ok=True)
-    dest = out / f"{published_id}-{__version__}.vmfd"
+    dest = out / f"{published_id}-{MODULE_VERSION}.vmfd"
     with ZipFile(dest, "x") as archive:
         for name, data in sorted(files.items()):
             info = ZipInfo(name)

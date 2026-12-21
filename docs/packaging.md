@@ -1,6 +1,14 @@
 # Windows portable companion
 
-Extract the ZIP to a folder on a Windows 10 or Windows 11 x64 computer. Open **Start Voice Comms.cmd** to run the local Discord app-audio companion. This mode does not sign in to Discord. Open **Stop Voice Comms.cmd** from the same folder to stop it. Keep the extracted files together. The companion ZIP and VerseMFD's `.vmfd` add-on are distributed separately. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
+Extract the ZIP to a folder on a Windows 10 or Windows 11 x64 computer. Keep its files together. The Windows companion and the VerseMFD add-on have separate version numbers. Companion 0.1.1 works with the existing 0.1.0 panel. If you already have that panel, replace only the extracted Windows folder after stopping the companion. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
+
+| Open this file | What happens |
+| --- | --- |
+| **Start VerseMFD and Voice Comms.cmd** | Connects to your running panel or opens the Microsoft Store app once and waits up to 15 seconds for the panel. |
+| **Start Voice Comms.cmd** | Connects only if VerseMFD and the panel are running. |
+| **Stop Voice Comms.cmd** | Stops the companion and leaves VerseMFD open. |
+
+Both start options use the local Windows audio meter. Neither signs you in to Discord. Quit VerseMFD to end the session. Nothing starts with Windows. If the panel is disabled, review it under **Add-ons → Modules** before starting again. The combined launcher uses the registered Store app identity. It ignores program paths in link files.
 
 For console output and the optional Discord authorization flow, open PowerShell in the extracted `Voice Comms` folder. Use the app ID that belongs to your registered Discord application. [Discord authorization](discord-access.md)
 
