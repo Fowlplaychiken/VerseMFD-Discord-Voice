@@ -51,6 +51,6 @@ py -3.11 -B build.py `
 ```
 ## Assemble the panel
 
-Run `python package_module.py` from this checkout to produce the local MIT file. The same companion also recognizes the assigned Marketplace ID. In VerseMFD keep just one copy running. Existing local users can keep using their local version.
+Run `python package_module.py` from this checkout to produce the local MIT file. The same companion recognizes the [Marketplace panel](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) and the GitHub copy. Both need the Windows ZIP. The panel and companion have independent version numbers. In VerseMFD keep just one copy running. Existing local users can keep using their local version.
 
 For the registered publisher, build the Marketplace copy separately with `python package_module.py --market-author HANDLE --market-id voice-comms-4x81p --out dist/marketplace`. The exporter updates the module ID, value bindings and button targets together. The panel ID stays the same. Only submit the matching module after checking the preview and its connection.
