@@ -11,6 +11,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import build
+import package_module
 
 
 def archive_bytes(files):
@@ -46,6 +47,10 @@ class PortableBuildTests(unittest.TestCase):
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(f"reviewed file {name}".encode())
+        for name in package_module.FILES:
+            item = Path("module") / package_module.MODULE / name
+            (self.root / item).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(build.ROOT / item, self.root / item)
         (self.root / "discord_voice/__init__.py").write_text("", encoding="utf-8")
         (self.root / "discord_voice/credentials.json").write_text("private", encoding="utf-8")
         (self.root / "discord_voice/unreviewed.py").write_text("unsupported", encoding="utf-8")
@@ -68,7 +73,7 @@ class PortableBuildTests(unittest.TestCase):
         self.assertEqual(sha256(self.output.read_bytes()).hexdigest(), digest)
         with ZipFile(self.output) as result:
             payload = "Voice Comms/"
-            expected = [*build.APPLICATION_FILES, *build.DOCUMENTS, *build.LAUNCHERS]
+            expected = [*build.APPLICATION_FILES, *build.DOCUMENTS, *build.LAUNCHERS, "Voice Comms.vmfd"]
             expected.extend(f"runtime/{name}" for name in self.runtime)
             expected.extend((f"vendor/{build.WHEEL_NAME}", "licenses/websockets-LICENSE.txt"))
             self.assertEqual(set(result.namelist()), {payload + name for name in expected})
@@ -86,6 +91,22 @@ class PortableBuildTests(unittest.TestCase):
             self.assertNotIn(b"--with-versemfd", result.read(payload + "Start Voice Comms.cmd"))
             self.assertNotIn(payload + "Connect Discord speakers.cmd", result.namelist())
             self.assertIn(payload + "START HERE.html", result.namelist())
+
+    def test_one_offline_panel_matches_standalone_download(self):
+        self.assemble()
+        standalone = package_module.package(self.root / "standalone")
+        with ZipFile(self.output) as bundle:
+            self.assertEqual([n for n in bundle.namelist() if n.endswith(".vmfd")],
+                             ["Voice Comms/Voice Comms.vmfd"])
+            self.assertEqual(bundle.read("Voice Comms/Voice Comms.vmfd"), standalone.read_bytes())
+        for doc in ("README.md", "START HERE.html"):
+            self.assertIn("Voice Comms.vmfd", (build.ROOT / doc).read_text(encoding="utf-8"))
+
+    def test_missing_panel_cannot_produce_an_incomplete_bundle(self):
+        (self.root / "module" / package_module.MODULE / "main.js").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing or redirected"):
+            self.assemble()
+        self.assertFalse(self.output.exists())
 
     def test_speaker_build_has_one_explicit_read_only_launcher(self):
         app_id = "123456789012345678"

@@ -10,6 +10,7 @@ import re
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 from discord_voice import valid_app_id
+from package_module import module_bytes
 
 ROOT = Path(__file__).resolve().parent
 RUNTIME_NAME = "python-3.15.3-embed-amd64.zip"
@@ -84,6 +85,7 @@ def build_bundle(python_zip: Path, wheel: Path, output: Path, *, root: Path = RO
     runtime = verified_input(python_zip, RUNTIME_SHA256)
     websockets = verified_input(wheel, WHEEL_SHA256)
     files = runtime_files(runtime)
+    files["Voice Comms.vmfd"] = module_bytes(root)
     files.update((name, source_file(root, name)) for name in (*APPLICATION_FILES, *DOCUMENTS))
     files.update((name, source_file(root, f"packaging/{name}")) for name in LAUNCHERS)
     if approved_voice_app_id is not None:

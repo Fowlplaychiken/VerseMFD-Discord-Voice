@@ -1,6 +1,6 @@
 # Windows portable companion
 
-Extract the ZIP on a Windows 10 or Windows 11 x64 computer and open **START HERE.html**. Keep the files together. Companion 0.1.2 works with the existing 0.1.0 panel. To update, stop the companion and replace only its extracted Windows folder. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
+Extract the ZIP on Windows 10 or Windows 11 x64 and open **START HERE.html**. The folder includes the Windows companion, **Voice Comms.vmfd** and an offline guide. For a first install, use **Add-ons → Add from a file** in VerseMFD. To update, stop the companion and replace only its extracted Windows folder. Keep your current panel and page layout. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
 
 | Open this file | What happens |
 | --- | --- |
@@ -57,6 +57,6 @@ py -3.11 -B build.py `
 ```
 ## Assemble the panel
 
-Run `python package_module.py` from this checkout to produce the local MIT file. The same companion recognizes the [Marketplace panel](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) and the GitHub copy. Both need the Windows ZIP. The panel and companion have independent version numbers. In VerseMFD keep just one copy running. Existing local users can keep using their local version.
+The bundle builder includes the same MIT panel that `python package_module.py` exports on its own. The companion recognizes the [Marketplace panel](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) and the bundled copy. Both need the Windows companion. The panel and companion have independent version numbers. Keep just one copy running.
 
 For the registered publisher, build the Marketplace copy separately with `python package_module.py --market-author HANDLE --market-id voice-comms-4x81p --out dist/marketplace`. The exporter updates the module ID, value bindings and button targets together. The panel ID stays the same. Only submit the matching module after checking the preview and its connection.

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from io import BytesIO
 import hashlib
 import json
 import re
@@ -19,12 +20,12 @@ PANEL = "voice-comms-panel"
 FILES = ("module.json", "main.js", "LICENSE", "icon.svg", f"panels/{PANEL}/panel.json")
 
 
-def package(out: Path, *, author: str | None = None, published_id: str = MODULE) -> Path:
+def module_bytes(source: Path, *, author: str | None = None, published_id: str = MODULE) -> bytes:
     if author is not None and not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}", author):
         raise ValueError("Use the verified Marketplace handle")
     if published_id != MODULE and (not author or published_id != MARKETPLACE_ID):
         raise ValueError("Check the Marketplace ID and author")
-    root = ROOT / "module" / MODULE
+    root = source / "module" / MODULE
     files = {}
     for name in FILES:
         item = root / name
@@ -70,18 +71,26 @@ def package(out: Path, *, author: str | None = None, published_id: str = MODULE)
     manifest = {key: meta[key] for key in ("name", "id", "version", "author", "license", "description")}
     manifest.update(format=1, kind="module", app="1.0.12")
     files["vmfd.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
-    out.mkdir(parents=True, exist_ok=True)
-    dest = out / f"{published_id}-{MODULE_VERSION}.vmfd"
-    with ZipFile(dest, "x") as archive:
+    result = BytesIO()
+    with ZipFile(result, "w") as archive:
         for name, data in sorted(files.items()):
             info = ZipInfo(name)
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data, compress_type=ZIP_DEFLATED)
-    with ZipFile(dest) as archive:
+    with ZipFile(result) as archive:
         if (archive.testzip() or sorted(archive.namelist()) != sorted(files) or
                 any(archive.read(name) != value for name, value in files.items())):
             raise ValueError("Archive verification failed")
+    return result.getvalue()
+
+
+def package(out: Path, *, author: str | None = None, published_id: str = MODULE) -> Path:
+    content = module_bytes(ROOT, author=author, published_id=published_id)
+    out.mkdir(parents=True, exist_ok=True)
+    dest = out / f"{published_id}-{MODULE_VERSION}.vmfd"
+    with dest.open("xb") as file:
+        file.write(content)
     return dest
 
 
