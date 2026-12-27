@@ -7,13 +7,12 @@ import argparse
 import asyncio
 import ctypes
 import os
-import re
 import sys
 from contextlib import AsyncExitStack, suppress
 
 from websockets.exceptions import ConnectionClosed, WebSocketException
 
-from . import bridge, link
+from . import bridge, link, valid_app_id
 from .signal_bus import AlreadyRunning, LocalSignals, stop_running
 
 
@@ -85,15 +84,17 @@ def main(argv=None):
     modes.add_argument("--stop", action="store_true", help="Close the companion in this Windows session.")
     modes.add_argument("--check", action="store_true", help="Check the local setup without opening a session.")
     modes.add_argument("--with-versemfd", action="store_true", help="Open the Store version of VerseMFD if needed.")
-    modes.add_argument("--voice", metavar="CLIENT_ID", help="Use Discord's approved desktop voice interface.")
+    parser.add_argument("--voice", metavar="CLIENT_ID", help="Use Discord's approved desktop voice interface.")
     parser.add_argument("--login", action="store_true", help="Request a new Discord consent dialog.")
     parser.add_argument("--controls", action="store_true", help="Also request mic and deafen controls for trusted displays.")
     args = parser.parse_args(argv)
+    if args.voice is not None and (args.stop or args.check):
+        parser.error("--voice cannot be combined with --stop or --check.")
     if args.controls and not (args.voice and args.login):
         parser.error("--controls needs --voice and --login.")
     if args.login and not args.voice:
         parser.error("--login needs --voice and an approved application ID.")
-    if args.voice is not None and not re.fullmatch(r"[1-9][0-9]{0,19}", args.voice):
+    if args.voice is not None and not valid_app_id(args.voice):
         parser.error("Use a public numeric Discord application ID.")
     if sys.platform != "win32":
         _notice("Voice Comms requires Windows.", warning=True)
@@ -106,7 +107,8 @@ def main(argv=None):
     except KeyboardInterrupt:
         return 0
     except AlreadyRunning:
-        _notice("Voice Comms is already running. Stop it first to change sources.")
+        _notice("Voice Comms is running. Open Stop Voice Comms.cmd before changing sources.",
+                warning=args.login)
         return 1
     except link.NotReady as exc:
         _notice(str(exc), warning=True)

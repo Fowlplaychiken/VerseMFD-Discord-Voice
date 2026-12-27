@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
+from discord_voice import valid_app_id
+
 ROOT = Path(__file__).resolve().parent
 RUNTIME_NAME = "python-3.15.3-embed-amd64.zip"
 # See docs/packaging.md for the publisher signature verification for this pin.
@@ -28,6 +30,7 @@ APPLICATION_FILES = (
     "discord_voice/signal_bus.py",
 )
 DOCUMENTS = (
+    "START HERE.html",
     "LICENSE",
     "NOTICE.md",
     "README.md",
@@ -74,12 +77,24 @@ def runtime_files(content: bytes) -> dict[str, bytes]:
         return {f"runtime/{name}": runtime.read(name) for name in names}
 
 
-def build_bundle(python_zip: Path, wheel: Path, output: Path, *, root: Path = ROOT) -> str:
+def build_bundle(python_zip: Path, wheel: Path, output: Path, *, root: Path = ROOT,
+                 approved_voice_app_id: str | None = None) -> str:
+    if approved_voice_app_id is not None and not valid_app_id(approved_voice_app_id):
+        raise ValueError("Use the public numeric Discord application ID only.")
     runtime = verified_input(python_zip, RUNTIME_SHA256)
     websockets = verified_input(wheel, WHEEL_SHA256)
     files = runtime_files(runtime)
     files.update((name, source_file(root, name)) for name in (*APPLICATION_FILES, *DOCUMENTS))
     files.update((name, source_file(root, f"packaging/{name}")) for name in LAUNCHERS)
+    if approved_voice_app_id is not None:
+        # Consent always needs a separate, intentional launch. Only decimal digits
+        # can enter this command. Never accept arguments from the tablet or a URL.
+        normal = files["Start VerseMFD and Voice Comms.cmd"]
+        slot = b"--with-versemfd\r\n"
+        if normal.count(slot) != 1:
+            raise ValueError("Unexpected combined launcher format")
+        flags = f"--with-versemfd --voice {approved_voice_app_id} --login\r\n"
+        files["Connect Discord speakers.cmd"] = normal.replace(slot, flags.encode("ascii"))
     files[f"vendor/{WHEEL_NAME}"] = websockets
     with ZipFile(BytesIO(websockets)) as dependency:
         files["licenses/websockets-LICENSE.txt"] = dependency.read(WHEEL_LICENSE)
@@ -101,11 +116,14 @@ def main() -> int:
     parser.add_argument("--python-zip", type=Path, required=True, help=f"verified local {RUNTIME_NAME}")
     parser.add_argument("--websockets-wheel", type=Path, required=True, help=f"verified local {WHEEL_NAME}")
     parser.add_argument("--output", type=Path, required=True, help="new companion ZIP path")
+    parser.add_argument("--approved-voice-app-id", metavar="ID",
+                        help="Include a read-only login shortcut for an app approved for rpc.voice.read.")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".zip":
         parser.error("--output must end in .zip")
     try:
-        digest = build_bundle(args.python_zip, args.websockets_wheel, args.output)
+        digest = build_bundle(args.python_zip, args.websockets_wheel, args.output,
+                              approved_voice_app_id=args.approved_voice_app_id)
     except (BadZipFile, KeyError, OSError, ValueError) as exc:
         parser.exit(1, f"Build failed: {exc}\n")
     print(f"{digest}  {args.output}")

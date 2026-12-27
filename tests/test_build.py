@@ -84,6 +84,41 @@ class PortableBuildTests(unittest.TestCase):
             self.assertIn(b"--with-versemfd\r\n", combo)
             self.assertNotIn(b"--login", combo)
             self.assertNotIn(b"--with-versemfd", result.read(payload + "Start Voice Comms.cmd"))
+            self.assertNotIn(payload + "Connect Discord speakers.cmd", result.namelist())
+            self.assertIn(payload + "START HERE.html", result.namelist())
+
+    def test_speaker_build_has_one_explicit_read_only_launcher(self):
+        app_id = "123456789012345678"
+        build.build_bundle(self.embed, self.wheel, self.output, root=self.root,
+                           approved_voice_app_id=app_id)
+        with ZipFile(self.output) as result:
+            commands = {k: result.read(k) for k in result.namelist() if k.endswith(".cmd")}
+            speakers = commands.pop("Voice Comms/Connect Discord speakers.cmd")
+            normal = commands["Voice Comms/Start VerseMFD and Voice Comms.cmd"]
+            self.assertEqual(speakers, normal.replace(
+                b"--with-versemfd\r\n", b"--with-versemfd --voice 123456789012345678 --login\r\n"))
+            self.assertIn(b"--login", speakers)
+            self.assertNotIn(b"--controls", speakers)
+            for value in commands.values():
+                self.assertNotIn(b"--login", value)
+                self.assertNotIn(app_id.encode(), value)
+
+    def test_public_id_must_be_plain_ascii_digits_before_any_output(self):
+        for value in ("", "0", "001", "1 --controls", "9&echo", "2\n", "３", "1" * 21,
+                      "18446744073709551616", 1, True):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "application ID"):
+                build.build_bundle(self.embed, self.wheel, self.output, root=self.root,
+                                   approved_voice_app_id=value)
+            self.assertFalse(self.output.exists())
+
+    def test_guide_opens_offline_and_does_not_offer_a_login_in_meter_build(self):
+        guide = (build.ROOT / "START HERE.html").read_text(encoding="utf-8")
+        for item in ("Start VerseMFD and Voice Comms.cmd", "Stop Voice Comms.cmd",
+                     "notifications", "SC Radio", "Discord", "Add-ons", "speaking",
+                     "microphone controls need separate permission"):
+            self.assertIn(item, guide)
+        self.assertNotRegex(guide.casefold(), r"<(?:script|iframe|form)\b|src=[\"'](?:http|//)")
+        self.assertNotIn("Connect Discord speakers.cmd", guide)
 
     def test_build_is_reproducible_and_never_overwrites_an_archive(self):
         first = self.assemble()
