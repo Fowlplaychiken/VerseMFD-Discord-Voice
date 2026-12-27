@@ -4,13 +4,13 @@ See Discord audio activity on a tablet or second display. Keep your game in focu
 
 ![Example panel with Discord audio and a separate preview of the optional call view](docs/voice-comms.svg)
 
-**[Get the panel](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p)** · **[Download the Windows companion](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases/latest/download/Voice-Comms-Windows-x64.zip)** · [How it works](docs/audio-activity.md)
+**[Download the panel and Windows companion](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases/latest/download/Voice-Comms-Windows-x64.zip)** · [How it works](docs/audio-activity.md)
 
 ## Set up on Windows
 
-1. Add [Voice Comms](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) to [VerseMFD](https://mfd.verseguide.com/). Review and allow the local companion connection and panel updates. Already using the [GitHub panel](https://github.com/Fowlplaychiken/VerseMFD-Discord-Voice/releases)? Keep that copy.
-2. Add the **Voice Comms** panel to a page. Use a square tile beside your crew controls or start with a [Crew Deck layout](https://github.com/Fowlplaychiken/SC-VerseMFD-Wingman-Module/blob/NewRepo/layout/crew-deck.md).
-3. Extract **Voice-Comms-Windows-x64.zip** on the same PC. Open **START HERE.html** for the illustrated offline guide or **Start VerseMFD and Voice Comms.cmd** to launch both together. Keep the files in one folder.
+1. On the PC running [VerseMFD](https://mfd.verseguide.com/), choose **Extract All** on the ZIP. Open **START HERE.html** for an illustrated offline guide.
+2. In VerseMFD, choose **Add-ons → Add from a file** and select **Voice Comms.vmfd** in the extracted folder. **Already have the panel?** Keep your existing [Marketplace](https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p) or local copy and skip the import.
+3. Under **Add-ons → Modules**, review and start Voice Comms. Put the panel on a page, then open **Start VerseMFD and Voice Comms.cmd** in the extracted folder. Keep the files together.
 4. Play sound through the Windows [Discord desktop app](https://discord.com/download). The meter reacts to app sound, including notifications. **Waiting for Discord audio** is normal before Windows opens a playback session.
 
 Already have VerseMFD open? **Start Voice Comms.cmd** connects to it directly. Choose **Stop Voice Comms.cmd** to leave VerseMFD running, or quit VerseMFD to close both. The meter works without Wingman, a game, a microphone or a Discord login.
