@@ -15,6 +15,7 @@ from collections.abc import Callable
 from ctypes import wintypes as win
 from pathlib import Path, PureWindowsPath
 
+from . import valid_app_id
 from .oauth import AuthorizationAttempt, AuthorizationDenied, AuthorizationUnavailable, VOICE_READ, VOICE_WRITE
 
 
@@ -717,7 +718,7 @@ async def run_rpc(client_id: str, report: Callable[[dict], None], commands: asyn
     report(_status("starting"))
     _discard_pending(commands)
     try:
-        if _snowflake(client_id) is None:
+        if not valid_app_id(client_id):
             raise AuthorizationDenied
         async with asyncio.timeout(9):
             reader, writer, peer = await _open_pipe()

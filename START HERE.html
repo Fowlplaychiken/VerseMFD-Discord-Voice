@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Set up Voice Comms for VerseMFD</title>
+<style>
+  :root { color-scheme:dark; font: 100%/1.55 "Segoe UI", system-ui, sans-serif; background:#09131c; color:#d8e8ef }
+  body { margin:0 auto; padding:clamp(1rem,4vw,3rem); max-width:64rem }
+  h1,h2,p,figure { margin:0 }
+  h1 { font-size:clamp(1.9rem,5vw,2.7rem); line-height:1.15; letter-spacing:-.03em }
+  h2 { font-size:1.16rem; margin-bottom:.45rem; color:#fff }
+  header p { margin:.65rem 0 1.4rem; color:#b5ced9 }
+  a,summary { color:#82def5; text-underline-offset:.2em }
+  summary { cursor:pointer; font-weight:600; padding:.75rem 0 }
+  a:focus-visible,summary:focus-visible { outline:.18rem solid #ffc456; outline-offset:.22rem }
+  ol { list-style:none; padding:0; margin:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr)) }
+  li { background:#11242e; border:1px solid #3a5c6b; border-radius:.75rem; padding:1.1rem }
+  li span { color:#82def5; margin-right:.6rem; font-variant-numeric:tabular-nums }
+  strong { color:#fff }
+  figure { margin:1.4rem 0 }
+  .preview { overflow:hidden; border-radius:.9rem }
+  img { display:block; width:100%; height:auto }
+  @media (max-width:44rem) {
+    .preview img { width:200% }
+    .wide { display:none }
+  }
+  figcaption { color:#b5ced9; font-size:.95rem; margin-top:.55rem }
+  details { border-top:1px solid #395968; padding:.1rem 0 }
+  details p { margin-bottom:.85rem; max-width:76ch }
+  @media (forced-colors:active) { li,details { border-color:CanvasText } }
+</style>
+<main>
+  <header>
+    <h1>Voice Comms for VerseMFD</h1>
+    <p>See Discord audio on your display. The Windows meter works without a separate sign-in or Wingman.</p>
+  </header>
+  <ol role="list">
+    <li><h2><span>01</span>Add the panel</h2>
+      <p>In VerseMFD, add <a href="https://mfd.verseguide.com/#/marketplace/modules?open=voice-comms-4x81p">Voice Comms</a> once.
+      Under <strong>Add-ons → Modules</strong>, review and start it. Put its panel on a page.</p></li>
+    <li><h2><span>02</span>Start both apps</h2>
+      <p>Extract the entire ZIP on the same PC. In the extracted folder, open <strong>Start VerseMFD and Voice Comms.cmd</strong>.
+      Keep the other files beside it.</p></li>
+    <li><h2><span>03</span>Check the meter</h2>
+      <p>Play sound in the <a href="https://discord.com/download">Discord desktop app</a>.
+      The bars rise with playback and settle in silence. Even notifications can move them.</p></li>
+  </ol>
+  <figure>
+    <div class="preview"><img src="docs/voice-comms.svg" width="1184" height="436" alt="Discord audio activity with Lower selected for SC Radio."></div>
+    <figcaption>The standard download shows audio activity. <span class="wide">The speaking view previews a Discord integration. Names need approval and microphone controls need separate permission.</span></figcaption>
+  </figure>
+  <details>
+    <summary>How do I lower music during a call?</summary>
+    <p>In <a href="https://github.com/Fowlplaychiken/SC-Radio-Wingman">SC Radio</a>, turn on <strong>Let the Discord voice panel lower music</strong>.
+    Choose <strong>Lower</strong> for a quarter of the current music level or <strong>Silence</strong> to mute it temporarily.
+    Music fades back when the sound stops. Choose <strong>Off</strong> to leave music alone. This setting starts off each session.</p>
+  </details>
+  <details>
+    <summary>Can I see who is speaking?</summary>
+    <p>On a supported game screen, use Discord’s <a href="https://support.discord.com/hc/en-us/articles/217659737-Game-Overlay-101">Game Overlay</a>
+    and select <strong>Only While Speaking</strong>. The audio meter cannot identify people.</p>
+    <p>Only a build for an approved Discord application includes a separate speaker shortcut.
+    Stop the meter before using it. Review the read-only request in Discord. Paired displays can show names to anyone nearby.
+    Never paste a password or token into Voice Comms.</p>
+  </details>
+  <details>
+    <summary>Still waiting, changing displays or closing the app?</summary>
+    <p>Check that one copy of Voice Comms is running under <strong>Add-ons → Modules</strong>.
+    If the panel says it’s waiting for Discord audio, play sound in the Windows app. Browser playback uses a different audio session.</p>
+    <p>Use <strong>Stop Voice Comms.cmd</strong> to leave VerseMFD open and <strong>Start Voice Comms.cmd</strong> to reconnect.
+    Quitting VerseMFD also ends the companion session.</p>
+  </details>
+</main>
+</html>

@@ -3,10 +3,35 @@
 
 import asyncio
 from contextlib import AsyncExitStack, asynccontextmanager
-from unittest import IsolatedAsyncioTestCase
+from unittest import IsolatedAsyncioTestCase, TestCase
 from unittest.mock import AsyncMock, Mock, patch
 
 from discord_voice import __main__ as app, link
+
+
+class LauncherTests(TestCase):
+    def test_combined_speaker_launch_is_read_only_and_explicit(self):
+        with (patch.object(app.sys, "platform", "win32"),
+              patch.object(app, "_run", new_callable=AsyncMock, return_value=0) as run):
+            self.assertEqual(app.main(["--with-versemfd", "--voice", "12345", "--login"]), 0)
+            args = run.await_args.args[0]
+            self.assertTrue(args.with_versemfd and args.login)
+            self.assertEqual(args.voice, "12345")
+            self.assertFalse(args.controls)
+            self.assertEqual(app.main(["--with-versemfd"]), 0)
+            args = run.await_args.args[0]
+            self.assertFalse(args.login or args.voice or args.controls)
+
+    def test_invalid_or_conflicting_options_cannot_log_in(self):
+        with (patch.object(app, "_run") as run, patch.object(app, "stop_running") as stop,
+              patch.object(app.sys, "stderr")):
+            for argv in (["--voice", "123", "--stop"], ["--check", "--voice", "123", "--login"],
+                         ["--with-versemfd", "--login"], ["--voice", "1x", "--login"],
+                         ["--voice", "18446744073709551616", "--login"]):
+                with self.subTest(argv=argv), self.assertRaises(SystemExit):
+                    app.main(argv)
+            run.assert_not_called()
+            stop.assert_not_called()
 
 
 class StartTests(IsolatedAsyncioTestCase):

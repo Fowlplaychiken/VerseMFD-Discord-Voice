@@ -1,6 +1,6 @@
 # Windows portable companion
 
-Extract the ZIP to a folder on a Windows 10 or Windows 11 x64 computer. Keep its files together. The Windows companion and the VerseMFD add-on have separate version numbers. Companion 0.1.1 works with the existing 0.1.0 panel. If you already have that panel, replace only the extracted Windows folder after stopping the companion. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
+Extract the ZIP on a Windows 10 or Windows 11 x64 computer and open **START HERE.html**. Keep the files together. Companion 0.1.2 works with the existing 0.1.0 panel. To update, stop the companion and replace only its extracted Windows folder. [Python’s Windows runtime support](https://docs.python.org/3.15/using/windows.html#the-embeddable-package)
 
 | Open this file | What happens |
 | --- | --- |
@@ -20,6 +20,12 @@ For console output and the optional Discord authorization flow, open PowerShell 
 Substitute the app's numeric ID for `CLIENT_ID`. The command opens a read-only call view after approval. Add `--controls` to the login command to request microphone and deafen control as well. Anyone able to use the panel could then unmute you. Only enable it on trusted displays.
 
 If the companion cannot connect, check that the Store version of VerseMFD is open and **Voice Comms** is running under Add-ons. The module and the companion must be on the same PC. If you stopped VerseMFD, start the companion again when it reopens.
+
+## Optional read-only shortcut
+
+Only a publisher with an application approved by Discord for `rpc.voice.read` should add `--approved-voice-app-id ID` to the build command. Use its public numeric application ID. This creates **Connect Discord speakers.cmd**. An ID alone does not grant access. The normal ZIP omits this shortcut.
+
+Stop the meter before opening the shortcut. It opens VerseMFD if needed, then requests read-only access in Discord. Confirm the app and permissions before allowing access. All paired displays can show names. The shortcut never requests control of your microphone or deafen settings. If you decline or lose access, stop the companion and use the standard audio launcher. A new call session after disconnect requires a fresh connection.
 
 ## Build from verified local inputs
 
